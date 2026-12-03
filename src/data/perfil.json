@@ -1,0 +1,83 @@
+{
+  "id": "joaquin",
+  "nombre": "Joaquín Pérez",
+  "rol": "Estudiante de Ingeniería en Informática",
+  "biografia": "Llevando la lógica a la práctica, un proyecto a la vez. Este portafolio es el reflejo de mi evolución en el desarrollo de software y de lo que disfruto crear.",
+  "github": "https://github.com/joako-aux",
+  "redes": [
+    { "nombre": "Instagram", "enlace": "https://www.instagram.com/" },
+    { "nombre": "Facebook", "enlace": "https://www.facebook.com/" },
+    { "nombre": "Gmail", "enlace": "https://mail.google.com/" },
+    { "nombre": "LinkedIn", "enlace": "https://www.linkedin.com/" },
+    { "nombre": "Spotify", "enlace": "https://open.spotify.com/" }
+  ],
+  "foto": "/images/joaquin/perfil.jpeg",
+  "fotoAlt": "Foto de perfil de Joaquín Pérez",
+  "frase": ["Transformando ideas en código eficiente."],
+  "habilidades": [
+    {
+      "numero": "01",
+      "titulo": "Desarrollo y lógica",
+      "texto": "Construyo soluciones eficientes aplicando lógica de programación y buenas prácticas con Python y Java.",
+      "etiquetas": "PYTHON · JAVA",
+      "simbolo": "{ }"
+    },
+    {
+      "numero": "02",
+      "titulo": "Desarrollo frontend",
+      "texto": "Diseño y creo interfaces web modernas, interactivas y adaptables con HTML, CSS, JavaScript y React.",
+      "etiquetas": "HTML · CSS · JAVASCRIPT · REACT",
+      "simbolo": "</>"
+    },
+    {
+      "numero": "03",
+      "titulo": "Desarrollo móvil",
+      "texto": "Desarrollo aplicaciones nativas enfocadas en rendimiento, persistencia de datos y buena experiencia de usuario con Kotlin.",
+      "etiquetas": "KOTLIN · ANDROID",
+      "simbolo": "📱"
+    }
+  ],
+  "ia": null,
+  "proyectos": [
+    {
+      "id": 1,
+      "titulo": "TechGaming",
+      "categoria": "Web",
+      "tipo": "E-commerce",
+      "descripcion": "Plataforma web de e-commerce y gestión postventa enfocada en la cotización, compra de hardware gaming de alto rendimiento y soporte técnico personalizado.",
+      "tecnologias": ["JavaScript", "HTML", "Bootstrap", "CSS"],
+      "imagen": "/images/joaquin/proyectos/TechGaming.jpg",
+      "enlace": "",
+      "enlaceTexto": "Ver proyecto",
+      "destacado": false
+    },
+    {
+      "id": 2,
+      "titulo": "TacTech",
+      "categoria": "Móvil",
+      "tipo": "App Android",
+      "descripcion": "Solución tecnológica para resolver los desafíos de trazabilidad y verificación de visitas en terreno para empresas distribuidoras y puntos de venta de productos refrigerados.",
+      "tecnologias": ["Kotlin", "Android"],
+      "imagen": "/images/joaquin/proyectos/Tactech.jpg",
+      "enlace": "",
+      "enlaceTexto": "Ver proyecto",
+      "destacado": false
+    }
+  ],
+  "noticias": [
+    {
+      "id": 1,
+      "categoria": "personal",
+      "titulo": "Plataforma web de e-commerce",
+      "fecha": "2026-10-18",
+      "contenido": "Terminé TechGaming, una plataforma de e-commerce y gestión postventa para cotizar y comprar hardware gaming, con soporte técnico personalizado."
+    },
+    {
+      "id": 2,
+      "categoria": "aprendizaje",
+      "titulo": "Inicio de proyecto TacTech",
+      "fecha": "2026-10-08",
+      "contenido": "Comencé a desarrollar aplicaciones nativas con Kotlin para Android."
+    }
+  ]
+}
