@@ -62,9 +62,40 @@
       "enlace": "",
       "enlaceTexto": "Ver proyecto",
       "destacado": false
+    },
+    {
+      "id": 3,
+      "titulo": "MODAVA · Tienda web",
+      "categoria": "Web",
+      "tipo": "E-commerce · Frontend",
+      "descripcion": "Tienda de ropa online con catálogo, búsqueda, carrito y compras. Sesión con JWT que se renueva sola, rutas protegidas por rol y paneles para administrador y vendedor. Probada con 41 pruebas unitarias y 13 pruebas end to end.",
+      "tecnologias": ["React", "Vite", "React Router", "Axios", "Vitest", "Playwright"],
+      "imagen": "/images/joaquin/proyectos/ModavaFrontend.jpg",
+      "enlace": "https://github.com/joako-aux/tienda-frontend",
+      "enlaceTexto": "Ver código",
+      "destacado": false
+    },
+    {
+      "id": 4,
+      "titulo": "MODAVA · API REST",
+      "categoria": "Backend",
+      "tipo": "Microservicio REST",
+      "descripcion": "API de la tienda MODAVA con 25 endpoints para productos, categorías, usuarios y boletas. Autenticación JWT con refresh token, roles ADMIN, VENDEDOR y CLIENTE, control de stock y 5% de descuento para clientes verificados. Documentada con Swagger y lista para desplegar en AWS EC2.",
+      "tecnologias": ["Java", "Spring Boot", "Spring Security", "JWT", "MySQL", "Swagger", "AWS"],
+      "imagen": "/images/joaquin/proyectos/ModavaBackend.jpg",
+      "enlace": "https://github.com/joako-aux/tienda-backend",
+      "enlaceTexto": "Ver código",
+      "destacado": false
     }
   ],
   "noticias": [
+    {
+      "id": 3,
+      "categoria": "personal",
+      "titulo": "Tienda full stack MODAVA",
+      "fecha": "2026-11-26",
+      "contenido": "Terminé MODAVA, una tienda de ropa full stack con frontend en React y una API REST en Spring Boot con seguridad JWT y roles."
+    },
     {
       "id": 1,
       "categoria": "personal",
