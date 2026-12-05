@@ -14,6 +14,7 @@
     "test:browser": "vitest --config vitest.browser.config.js"
   },
   "dependencies": {
+    "@emailjs/browser": "^5.0.3",
     "bootstrap": "^5.3.8",
     "react": "^19.2.8",
     "react-dom": "^19.2.8"

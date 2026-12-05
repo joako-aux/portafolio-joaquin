@@ -1,10 +1,15 @@
 import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
-import { describe, it, expect } from 'vitest'
+import { describe, it, expect, vi } from 'vitest'
 import { mockUserFixture } from './test/fixtures/userMock'
 import { contactMock } from './test/fixtures/contactMock'
 import App from './App'
 import ContactForm from './components/organisms/ContactForm'
+
+// Simula el envío para que los tests no manden correos reales
+vi.mock('./services/correo.js', () => ({
+  enviarCorreo: vi.fn(() => Promise.resolve({ status: 200 })),
+}))
 
 describe('Pruebas unitarias y de formulario en App.test.jsx', () => {
   it('Debería renderizar las propiedades del fixture correctamente', () => {
@@ -20,7 +25,7 @@ describe('Pruebas unitarias y de formulario en App.test.jsx', () => {
     const inputNombre = screen.getByPlaceholderText(/¿cómo te llamas?/i)
     const inputCorreo = screen.getByPlaceholderText(/nombre@ejemplo.cl/i)
     const inputMensaje = screen.getByPlaceholderText(/cuéntame sobre tu idea/i)
-    const botonEnviar = screen.getByRole('button', { name: /probar mensaje/i })
+    const botonEnviar = screen.getByRole('button', { name: /enviar mensaje/i })
 
     
     await userEvent.type(inputNombre, contactMock.nombre)
@@ -37,7 +42,7 @@ describe('Pruebas unitarias y de formulario en App.test.jsx', () => {
 
     //Verificamos que aparezca el mensaje de éxito generado por tu lógica interna
     const mensajeExito = await screen.findByText(
-      new RegExp(`Gracias, ${contactMock.nombre}\\. Tu mensaje se validó`, 'i')
+      new RegExp(`Gracias, ${contactMock.nombre}\\. Tu mensaje fue enviado`, 'i')
     )
     expect(mensajeExito).toBeInTheDocument()
   })
@@ -48,7 +53,7 @@ describe('Pruebas unitarias y de formulario en App.test.jsx', () => {
     await userEvent.type(screen.getByPlaceholderText(/¿cómo te llamas?/i), contactMock.nombre)
     await userEvent.type(screen.getByPlaceholderText(/nombre@ejemplo.cl/i), 'correo-invalido')
     await userEvent.type(screen.getByPlaceholderText(/cuéntame sobre tu idea/i), contactMock.mensaje)
-    await userEvent.click(screen.getByRole('button', { name: /probar mensaje/i }))
+    await userEvent.click(screen.getByRole('button', { name: /enviar mensaje/i }))
 
     expect(screen.getByRole('alert')).toHaveTextContent(/correo electrónico válido/i)
     expect(screen.queryByRole('status')).not.toBeInTheDocument()

@@ -1,10 +1,10 @@
-
 export default function Button({
   children,
   onClick,
   type = 'button',
   className = '',
   pressed,
+  disabled = false,
 }) {
   return (
     <button
@@ -12,6 +12,7 @@ export default function Button({
       className={`btn ${className}`}
       onClick={onClick}
       aria-pressed={pressed}
+      disabled={disabled}
     >
       {children}
     </button>

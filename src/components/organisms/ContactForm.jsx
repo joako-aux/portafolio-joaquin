@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import FormField from '../molecules/FormField.jsx'
 import Button from '../atoms/Button.jsx'
+import { enviarCorreo } from '../../services/correo.js'
 
 export default function ContactForm() {
   const [nombre, setNombre] = useState('')
@@ -8,8 +9,9 @@ export default function ContactForm() {
   const [mensaje, setMensaje] = useState('')
   const [error, setError] = useState('')
   const [confirmacion, setConfirmacion] = useState('')
+  const [enviando, setEnviando] = useState(false)
 
-  function manejarEnvio(evento) {
+  async function manejarEnvio(evento) {
     evento.preventDefault()
     setConfirmacion('')
 
@@ -22,12 +24,24 @@ export default function ContactForm() {
       return
     }
     setError('')
-    setConfirmacion(
-      `Gracias, ${nombre.trim()}. Tu mensaje se validó en esta demostración; no se ha enviado.`,
-    )
-    setNombre('')
-    setCorreo('')
-    setMensaje('')
+    setEnviando(true)
+
+    try {
+      await enviarCorreo({
+        nombre: nombre.trim(),
+        correo: correo.trim(),
+        mensaje: mensaje.trim(),
+      })
+      setConfirmacion(`Gracias, ${nombre.trim()}. Tu mensaje fue enviado; te responderé pronto.`)
+      setNombre('')
+      setCorreo('')
+      setMensaje('')
+    } catch (errorEnvio) {
+      console.error('Error al enviar el correo:', errorEnvio)
+      setError('No se pudo enviar el mensaje. Intenta de nuevo en unos minutos.')
+    } finally {
+      setEnviando(false)
+    }
   }
 
   return (
@@ -73,12 +87,9 @@ export default function ContactForm() {
           {confirmacion}
         </p>
       )}
-      <Button type="submit" className="primary-button">
-        Probar mensaje <span aria-hidden="true">↗</span>
+      <Button type="submit" className="primary-button" disabled={enviando}>
+        {enviando ? 'Enviando…' : 'Enviar mensaje'} <span aria-hidden="true">↗</span>
       </Button>
-      <p className="form-note">
-        Formulario de práctica. Valida los datos localmente; no envía correos.
-      </p>
     </form>
   )
 }
