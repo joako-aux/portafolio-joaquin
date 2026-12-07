@@ -3,6 +3,7 @@ import PortfolioTemplate from '../components/templates/PortfolioTemplate.jsx'
 import Presentation from '../components/organisms/Presentation.jsx'
 import AboutMe from '../components/organisms/AboutMe.jsx'
 import ProjectsSection from '../components/organisms/ProjectsSection.jsx'
+import CertificatesSection from '../components/organisms/CertificatesSection.jsx'
 import NewsSection from '../components/organisms/NewsSection.jsx'
 import ContactForm from '../components/organisms/ContactForm.jsx'
 import Heading from '../components/atoms/Heading.jsx'
@@ -14,6 +15,7 @@ export default function PortfolioPage() {
       <Presentation perfil={perfil} />
       <AboutMe perfil={perfil} />
       <ProjectsSection proyectos={perfil.proyectos} />
+      <CertificatesSection certificados={perfil.certificados} />
 
       <section id="noticias" className="simple-news">
         <div className="container">

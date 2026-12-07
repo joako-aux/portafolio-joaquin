@@ -637,6 +637,213 @@ textarea {
   border: 1px dashed var(--line);
 }
 
+/* 5b. Certificados */
+.certificates-section {
+  position: relative;
+  background:
+    radial-gradient(circle at 85% 0%, #b19aff14, transparent 45%),
+    radial-gradient(circle at 0% 100%, #78e0da10, transparent 40%),
+    var(--background);
+  border-top: 1px solid var(--line);
+}
+.certificates-grid {
+  display: grid;
+  gap: 28px;
+}
+.certificate-card {
+  display: grid;
+  grid-template-columns: minmax(240px, 0.85fr) 1.4fr;
+  background: #171c27cc;
+  border: 1px solid var(--line);
+  transition:
+    border-color 0.3s ease,
+    transform 0.3s ease;
+}
+.certificate-card:hover {
+  border-color: #78e0da55;
+  transform: translateY(-3px);
+}
+.certificate-preview {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 38px 34px;
+  background:
+    linear-gradient(135deg, #78e0da1f, #b19aff26),
+    #1c2230;
+  overflow: hidden;
+}
+.certificate-preview::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(#ffffff08 1px, transparent 1px),
+    linear-gradient(90deg, #ffffff08 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+.certificate-paper {
+  position: relative;
+  width: 100%;
+  max-width: 260px;
+  transform: rotate(-3deg);
+  box-shadow:
+    0 25px 45px #00000080,
+    0 0 0 1px #ffffff22;
+  transition: transform 0.4s ease;
+}
+.certificate-paper img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 0.707;
+  object-fit: cover;
+}
+.certificate-card:hover .certificate-paper {
+  transform: rotate(0deg) scale(1.04);
+}
+.certificate-zoom {
+  position: absolute;
+  right: 16px;
+  bottom: 16px;
+  font:
+    10px 'Courier New',
+    monospace;
+  letter-spacing: 2px;
+  color: var(--cyan);
+  background: #10141dcc;
+  border: 1px solid #78e0da44;
+  padding: 7px 10px;
+  opacity: 0;
+  transform: translateY(6px);
+  transition: all 0.3s ease;
+}
+.certificate-card:hover .certificate-zoom,
+.certificate-preview:focus-visible .certificate-zoom {
+  opacity: 1;
+  transform: none;
+}
+.certificate-body {
+  padding: 38px 40px;
+  display: flex;
+  flex-direction: column;
+}
+.certificate-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 22px;
+}
+.certificate-issuer {
+  font-weight: 700;
+  font-size: 13px;
+  color: #10141d;
+  background: #f4b416;
+  padding: 5px 11px;
+}
+.certificate-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font:
+    10px 'Courier New',
+    monospace;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #8ee6a5;
+}
+.certificate-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #8ee6a5;
+  box-shadow: 0 0 0 4px #8ee6a522;
+}
+.certificate-type {
+  font:
+    10px 'Courier New',
+    monospace;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+.certificate-title {
+  font-size: 30px;
+  font-weight: 700;
+  letter-spacing: -1px;
+  margin-bottom: 22px;
+}
+.certificate-meta {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 18px;
+  display: flex;
+  gap: 34px;
+  flex-wrap: wrap;
+}
+.certificate-meta li {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 15px;
+}
+.certificate-meta span {
+  font:
+    9px 'Courier New',
+    monospace;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.certificate-text {
+  font-size: 13px;
+  margin: 0;
+}
+.certificate-footer {
+  margin-top: auto;
+  padding-top: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+.certificate-code {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: #10141d;
+  border: 1px dashed #3b4558;
+  color: var(--text);
+  padding: 8px 12px;
+  cursor: pointer;
+  transition: border-color 0.2s ease;
+}
+.certificate-code:hover {
+  border-color: var(--cyan);
+}
+.certificate-code-label {
+  font:
+    9px 'Courier New',
+    monospace;
+  color: var(--purple);
+  letter-spacing: 1px;
+}
+.certificate-code code {
+  font-size: 12px;
+  color: var(--text);
+  letter-spacing: 1px;
+}
+.certificate-code-action {
+  font:
+    9px 'Courier New',
+    monospace;
+  color: var(--cyan);
+  min-width: 62px;
+  text-align: right;
+}
+
 /* 6. Noticias breves */
 .simple-news {
   padding: 55px 0;
@@ -1043,4 +1250,26 @@ textarea.form-control {
 @media (max-width: 767px) {
   .hero-content { padding-top: 125px; padding-bottom: 110px; }
   .hero { min-height: 800px; }
+}
+
+@media (max-width: 767px) {
+  .certificate-card {
+    grid-template-columns: 1fr;
+  }
+  .certificate-preview {
+    padding: 34px 24px;
+  }
+  .certificate-paper {
+    max-width: 210px;
+  }
+  .certificate-body {
+    padding: 28px 22px;
+  }
+  .certificate-title {
+    font-size: 24px;
+  }
+  .certificate-zoom {
+    opacity: 1;
+    transform: none;
+  }
 }

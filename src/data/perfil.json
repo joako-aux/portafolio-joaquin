@@ -5,15 +5,32 @@
   "biografia": "Llevando la lógica a la práctica, un proyecto a la vez. Este portafolio es el reflejo de mi evolución en el desarrollo de software y de lo que disfruto crear.",
   "github": "https://github.com/joako-aux",
   "redes": [
-    { "nombre": "Instagram", "enlace": "https://www.instagram.com/" },
-    { "nombre": "Facebook", "enlace": "https://www.facebook.com/" },
-    { "nombre": "Gmail", "enlace": "https://mail.google.com/" },
-    { "nombre": "LinkedIn", "enlace": "https://www.linkedin.com/" },
-    { "nombre": "Spotify", "enlace": "https://open.spotify.com/" }
+    {
+      "nombre": "Instagram",
+      "enlace": "https://www.instagram.com/"
+    },
+    {
+      "nombre": "Facebook",
+      "enlace": "https://www.facebook.com/"
+    },
+    {
+      "nombre": "Gmail",
+      "enlace": "https://mail.google.com/"
+    },
+    {
+      "nombre": "LinkedIn",
+      "enlace": "https://www.linkedin.com/"
+    },
+    {
+      "nombre": "Spotify",
+      "enlace": "https://open.spotify.com/"
+    }
   ],
   "foto": "/images/joaquin/perfil.jpeg",
   "fotoAlt": "Foto de perfil de Joaquín Pérez",
-  "frase": ["Transformando ideas en código eficiente."],
+  "frase": [
+    "Transformando ideas en código eficiente."
+  ],
   "habilidades": [
     {
       "numero": "01",
@@ -45,7 +62,12 @@
       "categoria": "Web",
       "tipo": "E-commerce",
       "descripcion": "Plataforma web de e-commerce y gestión postventa enfocada en la cotización, compra de hardware gaming de alto rendimiento y soporte técnico personalizado.",
-      "tecnologias": ["JavaScript", "HTML", "Bootstrap", "CSS"],
+      "tecnologias": [
+        "JavaScript",
+        "HTML",
+        "Bootstrap",
+        "CSS"
+      ],
       "imagen": "/images/joaquin/proyectos/TechGaming.jpg",
       "enlace": "",
       "enlaceTexto": "Ver proyecto",
@@ -55,12 +77,21 @@
       "id": 2,
       "titulo": "TacTech",
       "categoria": "Móvil",
-      "tipo": "App Android",
-      "descripcion": "Solución tecnológica para resolver los desafíos de trazabilidad y verificación de visitas en terreno para empresas distribuidoras y puntos de venta de productos refrigerados.",
-      "tecnologias": ["Kotlin", "Android"],
+      "tipo": "App Android · Full stack",
+      "descripcion": "App Android de gestión de tickets y guías de servicio técnico para equipos de frío, con roles de cliente, administrador y técnico. Funciona sin internet y sincroniza con un microservicio propio en AWS EC2; el técnico registra la visita con foto y GPS, y la ubicación se traduce a dirección con OpenStreetMap. 273 pruebas y 92,8 % de cobertura.",
+      "tecnologias": [
+        "Kotlin",
+        "Jetpack Compose",
+        "MVVM",
+        "Room",
+        "Retrofit",
+        "Spring Boot",
+        "MySQL",
+        "AWS"
+      ],
       "imagen": "/images/joaquin/proyectos/Tactech.jpg",
-      "enlace": "",
-      "enlaceTexto": "Ver proyecto",
+      "enlace": "https://github.com/joako-aux/Tac-Tech",
+      "enlaceTexto": "Ver código",
       "destacado": false
     },
     {
@@ -69,7 +100,14 @@
       "categoria": "Web",
       "tipo": "E-commerce · Frontend",
       "descripcion": "Tienda de ropa online con catálogo, búsqueda, carrito y compras. Sesión con JWT que se renueva sola, rutas protegidas por rol y paneles para administrador y vendedor. Probada con 41 pruebas unitarias y 13 pruebas end to end.",
-      "tecnologias": ["React", "Vite", "React Router", "Axios", "Vitest", "Playwright"],
+      "tecnologias": [
+        "React",
+        "Vite",
+        "React Router",
+        "Axios",
+        "Vitest",
+        "Playwright"
+      ],
       "imagen": "/images/joaquin/proyectos/ModavaFrontend.jpg",
       "enlace": "https://github.com/joako-aux/tienda-frontend",
       "enlaceTexto": "Ver código",
@@ -81,14 +119,44 @@
       "categoria": "Backend",
       "tipo": "Microservicio REST",
       "descripcion": "API de la tienda MODAVA con 25 endpoints para productos, categorías, usuarios y boletas. Autenticación JWT con refresh token, roles ADMIN, VENDEDOR y CLIENTE, control de stock y 5% de descuento para clientes verificados. Documentada con Swagger y lista para desplegar en AWS EC2.",
-      "tecnologias": ["Java", "Spring Boot", "Spring Security", "JWT", "MySQL", "Swagger", "AWS"],
+      "tecnologias": [
+        "Java",
+        "Spring Boot",
+        "Spring Security",
+        "JWT",
+        "MySQL",
+        "Swagger",
+        "AWS"
+      ],
       "imagen": "/images/joaquin/proyectos/ModavaBackend.jpg",
       "enlace": "https://github.com/joako-aux/tienda-backend",
       "enlaceTexto": "Ver código",
       "destacado": false
     }
   ],
+  "certificados": [
+    {
+      "id": 1,
+      "titulo": "Usando la IA Generativa",
+      "institucion": "Duoc UC",
+      "tipo": "Certificado de aprobación",
+      "fecha": "2026-12-06",
+      "horas": 36,
+      "codigo": "3E9C-EF0B-F841",
+      "descripcion": "Curso de 36 horas sobre el uso responsable y efectivo de herramientas de inteligencia artificial generativa: redacción de prompts, generación de contenido y aplicación de la IA en el trabajo y el estudio.",
+      "habilidades": ["IA Generativa", "Prompt engineering", "Productividad"],
+      "imagen": "/images/joaquin/certificados/ia-generativa-duoc.jpg",
+      "archivo": "/images/joaquin/certificados/ia-generativa-duoc.pdf"
+    }
+  ],
   "noticias": [
+    {
+      "id": 4,
+      "categoria": "aprendizaje",
+      "titulo": "Certificado en IA Generativa",
+      "fecha": "2026-12-06",
+      "contenido": "Aprobé el curso \"Usando la IA Generativa\" de Duoc UC (36 horas), enfocado en aprovechar la IA en el desarrollo y el día a día."
+    },
     {
       "id": 3,
       "categoria": "personal",

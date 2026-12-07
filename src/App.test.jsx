@@ -75,4 +75,17 @@ describe('Pruebas unitarias y de formulario en App.test.jsx', () => {
     expect(screen.queryByText('TechGaming')).not.toBeInTheDocument()
     expect(screen.getByText(/^1 proyecto$/)).toBeInTheDocument()
   })
+
+  it('Debería mostrar el certificado de IA Generativa', () => {
+    render(<App />)
+
+    const seccion = document.querySelector('#certificados')
+    expect(seccion).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: 'Usando la IA Generativa' })).toBeInTheDocument()
+    expect(screen.getByText('3E9C-EF0B-F841')).toBeInTheDocument()
+    expect(screen.getByRole('link', { name: /ver certificado/i })).toHaveAttribute(
+      'href',
+      expect.stringContaining('ia-generativa-duoc.pdf')
+    )
+  })
 })

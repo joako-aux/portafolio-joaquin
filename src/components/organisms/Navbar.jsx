@@ -7,6 +7,7 @@ export default function Navbar({ mostrarIA }) {
     { href: '#inicio', nombre: 'inicio' },
     { href: '#sobre-mi', nombre: 'sobre mí' },
     { href: '#proyectos', nombre: 'proyectos' },
+    { href: '#certificados', nombre: 'certificados' },
     { href: '#noticias', nombre: 'noticias' },
     { href: '#contacto', nombre: 'contacto' },
   ]
